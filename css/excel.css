@@ -1,0 +1,117 @@
+/* Page 2: spreadsheet. Everything hangs off #page-excel. */
+#page-excel{--rn:46px;--cols:var(--rn) 124px minmax(220px,1fr) 176px 146px 146px 158px;--rh:36px;--grid:var(--line);
+--in-cell:color-mix(in srgb,var(--in-soft) 52%,var(--card));--out-cell:color-mix(in srgb,var(--out-soft) 52%,var(--card));
+max-width:1240px;margin:0 auto;padding:16px 16px 12px;display:flex;flex-direction:column;gap:12px}
+#page-excel svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.xbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xbar .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;white-space:nowrap}
+.xbar .btn.ghost:hover:enabled{filter:none;background:var(--line)}
+.xbar .btn.mint{background:var(--in);color:var(--card)}
+.xfind{margin-left:auto;flex:0 1 250px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.xfind:focus-within{outline:3px solid var(--sun);box-shadow:0 0 0 2px var(--ink)}
+.xfind input{flex:1;width:0;height:44px;border:0;background:none;color:var(--ink);outline:0;box-shadow:none;font-size:16px}
+.xfind input::placeholder{color:var(--mute);opacity:1}
+.xfind span{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink)}
+
+.xbook{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);box-shadow:0 12px 32px -18px light-dark(#2742f066,#0009)}
+.xfx{display:flex;align-items:center;background:var(--card);border-bottom:1px solid var(--line);height:48px}
+.xfx input{border:0;background:none;height:47px;font-size:16px;color:var(--ink);padding:0 12px}
+.xfx input:focus{outline:3px solid var(--sun);outline-offset:-3px;box-shadow:inset 0 0 0 4px var(--ink)}
+#xName{width:104px;text-align:center;font-family:var(--head);font-weight:500;border-right:1px solid var(--line);background:var(--soft)}
+.xfx i{font:italic 600 17px/1 Georgia,serif;color:var(--mute);padding:0 2px 0 14px}
+#xFx{flex:1;width:0}
+#xFxBtns{display:flex;padding-right:2px}
+#xFxBtns button{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;cursor:pointer}
+#xFxBtns button:hover{background:var(--soft)}#xOk{color:var(--in)}#xNo{color:var(--out)}
+
+.xwrap{position:relative;flex:1;min-height:0;display:flex}
+#xGrid{flex:1;overflow:auto;overscroll-behavior:contain;outline:0;box-shadow:none;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:var(--mute) transparent;background:var(--card);cursor:cell}
+.xin{min-width:max-content;min-height:100%;display:flex;flex-direction:column}
+.xl,.xt,.xr,.xf>div{display:grid;grid-template-columns:var(--cols)}
+.xh{position:sticky;top:0;z-index:6;box-shadow:0 -2px 0 var(--soft)}
+.xl{position:relative;height:26px;background:var(--soft);color:var(--mute);font:500 13px/26px var(--head);text-align:center}
+.xl>div{border-right:1px solid var(--grid);cursor:pointer}
+.xl>div:hover{background:var(--line)}
+.xl>.on{background:var(--sun);color:var(--onsun)}
+.xl>.corner{position:sticky;left:0;z-index:1;background:var(--soft)}
+.corner::after{content:"";position:absolute;right:5px;bottom:5px;border:6px solid;border-color:transparent var(--mute) var(--mute) transparent}
+.xt{height:44px;background:var(--band);color:var(--onband);font:600 16px/44px var(--head);cursor:default}
+.xt>div{padding:0 12px;border-right:1px solid #ffffff3d}
+.xt .c0,.xt .c2{text-align:left}.xt .c3,.xt .c4,.xt .c5{text-align:right}
+.xt .xn{background:var(--band);color:var(--onband);border-color:#ffffff3d}
+
+.xb{position:relative;flex:none}
+.xr{position:absolute;left:0;right:0;height:var(--rh)}
+.xc{border:0 solid var(--grid);border-width:0 1px 1px 0;padding:0 12px;line-height:calc(var(--rh) - 1px);font-size:15.500px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--card)}
+.c3,.c4,.c5,.c0{font-variant-numeric:tabular-nums}
+.xc.c3,.xc.c4,.xc.c5{text-align:right}
+.xc.c3{background:var(--in-cell);color:var(--in)}.xc.c4{background:var(--out-cell);color:var(--out)}
+.xc.c5{font-weight:600}.xc.neg,.xf .neg{color:var(--out)}
+.xn{position:sticky;left:0;z-index:3;display:grid;place-items:center;padding:0;background:var(--soft);color:var(--mute);border:0 solid var(--grid);border-width:0 1px 1px 0;font:500 13px/1 var(--head);cursor:pointer}
+.xt .xn{cursor:default;padding:0;font-size:13px}
+.xr .xn:hover{background:var(--line)}
+.xr .xn.on{background:var(--sun);color:var(--onsun)}
+.xr.open .xc{background:var(--soft);color:var(--ink);font-weight:600}
+.xr.ghost .c1{color:var(--mute)}
+.xr .xc.hit{box-shadow:inset 0 0 0 2px var(--sun);background:color-mix(in srgb,var(--sun) 30%,var(--card));color:var(--ink)}
+.xr .xc.sel{background:color-mix(in srgb,var(--sun) 24%,var(--card))}
+.xr .xc.sel.c4{color:light-dark(var(--out),var(--ink))}
+.xrange,.xactive{position:absolute;z-index:2;pointer-events:none}
+.xrange{border:2px solid var(--sun);box-shadow:0 0 0 1px var(--ink)}
+.xactive{border:3px solid var(--sun);box-shadow:0 0 0 1.500px var(--ink)}
+#xGrid:not(:focus-visible) .xactive{border-width:2px}
+.xdrop{position:absolute;z-index:2;width:var(--rh);height:var(--rh);padding:0;border:0;background:none;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.xed{position:absolute;z-index:4;border:0;outline:3px solid var(--sun);outline-offset:-3px;box-shadow:0 0 0 1.500px var(--ink),0 8px 20px #0003;background:var(--card);color:var(--ink);padding:0 12px;font-size:16px;border-radius:0;user-select:text;-webkit-user-select:text}
+.xed:focus-visible{outline:3px solid var(--sun);outline-offset:-3px;box-shadow:0 0 0 1.500px var(--ink),0 8px 20px #0003}
+.xed.c3,.xed.c4,.xed.c5{text-align:right}
+.xf{position:sticky;bottom:0;z-index:5;margin-top:auto;background:var(--soft);border-top:2px solid var(--band);cursor:default}
+.xf>div{height:54px;align-items:stretch}
+.xf>div>div{display:flex;flex-direction:column;justify-content:center;padding:0 12px;line-height:1.25;background:var(--soft)}
+.xf .xn{border-bottom:0}
+.xf .c0{font:600 16px var(--head)}
+.xf .c3,.xf .c4,.xf .c5{text-align:right}
+.xf small{font-size:13px;color:var(--mute)}
+.xf b{font:600 17px/1.3 var(--head);white-space:nowrap}
+.xf .c3{background:var(--in-soft)}.xf .c4{background:var(--out-soft)}
+.xf .c3 b{color:var(--in)}.xf .c4 b{color:var(--out)}
+
+#xList{position:absolute;z-index:9;min-width:200px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px #0005;padding:4px}
+.opt{min-height:40px;padding:6px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center}
+.opt:hover{background:var(--soft)}.opt[aria-selected=true]{background:var(--sun);color:var(--onsun)}
+#xTip{position:absolute;z-index:10;max-width:min(340px,calc(100% - 12px));background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 14px;font-size:15px;line-height:1.4;box-shadow:0 10px 26px #0005;pointer-events:none}
+
+.xfoot{display:flex;align-items:center;border-top:1px solid var(--line);background:var(--soft)}
+#xTabs{display:flex;gap:2px;flex:1;overflow-x:auto;scrollbar-width:none;padding:0 8px 5px;position:relative}
+#xTabs::-webkit-scrollbar{display:none}
+#xTabs button{flex:none;border:0;min-height:44px;padding:0 18px;border-radius:0 0 12px 12px;background:none;color:var(--mute);font:500 15px var(--head);cursor:pointer;white-space:nowrap}
+#xTabs button:hover{background:var(--line);color:var(--ink)}
+#xTabs button[aria-selected=true]{background:var(--sun);color:var(--onsun)}
+#xTabs button:focus-visible{outline-offset:-4px;box-shadow:inset 0 0 0 2px var(--ink)}
+#xStats{display:flex;gap:4px 18px;padding:0 18px;font-size:14px;color:var(--mute);white-space:nowrap}
+#xStats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.only-narrow{display:none}
+.xhelp{margin:0;color:var(--mute);font-size:14px;line-height:1.5}
+
+/* Desktop: the grid takes the rest of the window and scrolls inside itself */
+@media(min-width:601px) and (min-height:680px){
+  body:has(#page-excel:not([hidden])){display:flex;flex-direction:column;height:100vh;height:100dvh}
+  body:has(#page-excel:not([hidden])) main{flex:1;min-height:0;display:flex;flex-direction:column}
+  #page-excel{flex:1;min-height:0;width:100%}
+  .xbook{flex:1;min-height:0}
+}
+@media(max-width:600px),(max-height:679px){.xwrap{flex:none;height:max(400px,calc(100dvh - 300px))}}
+@media(max-width:720px){
+  #page-excel{--rn:40px;--cols:var(--rn) 108px minmax(170px,1fr) 140px 116px 116px 128px;padding:12px 10px 16px}
+  .xc,.xt>div,.xf>div>div,.xed{padding-inline:10px}
+  .only-narrow{display:inline}
+  #xName{width:84px;padding:0 4px}
+  .xfoot{flex-direction:column;align-items:stretch}
+  #xStats{order:-1;padding:6px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+}
+@media(pointer:coarse){#page-excel{--rh:44px}.opt{min-height:44px}}
+@media(max-width:600px){
+  .xbar .btn{flex:1 1 auto;padding:6px 8px;gap:6px;font-size:15px}
+  .xbar .mint,.xbar .sun{flex:1 1 40%}
+  .xbar #xCopy svg{display:none}
+  .xbar .xfind{flex:1 1 100%;margin:0}
+}

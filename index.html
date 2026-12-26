@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บัญชีรายรับรายจ่าย</title>
+<meta name="claude:search" content="Thai-language income and expense tracker with two linked pages. The first page lists income, expenses and the remaining balance with a quick entry form and charts; the second is an editable Excel-style spreadsheet of the same records that imports and exports .xlsx. Bright cobalt, yellow, mint and coral. Also: budget app, money tracker, household ledger. No sign-in inside the app.">
+<!-- pwa -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="รายรับรายจ่าย">
+<!-- /pwa -->
+<meta name="theme-color" content="#2742f0">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/excel.css">
+</head>
+<body>
+<header class="top">
+  <h1>บัญชีรายรับรายจ่าย</h1>
+  <nav aria-label="หน้า">
+    <a id="nav-home" href="#home">รายการ</a>
+    <a id="nav-excel" href="#excel">ตาราง Excel</a>
+  </nav>
+  <button id="undoBtn" class="btn onband" type="button" disabled>เลิกทำ</button>
+</header>
+<div id="installBar" class="bar install" hidden><span>ติดตั้งเป็นแอปในเครื่องนี้<span class="wide"> เปิดจากไอคอนได้ แม้ไม่มีเน็ต</span></span> <button id="installBtn" class="btn small" type="button">ติดตั้ง</button> <button id="installLater" class="btn small later" type="button">ไว้ทีหลัง</button></div>
+<div id="sampleBar" class="bar" hidden><span>ข้อมูลตัวอย่าง<span class="wide"> จะหายไปเองเมื่อคุณเพิ่มรายการแรก</span></span> <button id="clearSample" class="btn small" type="button">ล้างตัวอย่าง</button></div>
+<div id="memoryBar" class="bar warn" role="alert" hidden>เบราว์เซอร์นี้เก็บข้อมูลไม่ได้ ข้อมูลจะหายเมื่อปิดหน้า ให้ส่งออก Excel เก็บไว้ก่อน</div>
+<main>
+  <section id="page-home" aria-label="รายการ"></section>
+  <section id="page-excel" aria-label="ตาราง Excel" hidden></section>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="askDlg" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askBody"></p><div id="askBtns" class="btns"></div></dialog>
+<script src="vendor/xlsx.bundle.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+<script src="js/home.js"></script>
+<script src="js/excel-io.js"></script>
+<script src="js/excel.js"></script>
+<script>App.start();</script>
+<!-- pwa -->
+<script src="js/install.js"></script>
+<!-- /pwa -->
+</body>
+</html>
